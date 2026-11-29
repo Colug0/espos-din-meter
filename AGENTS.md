@@ -58,11 +58,11 @@ signed OTA are espOS. This repo is the display on top.
 
 ## Build
 
-ESP-IDF v6.0.3 in WSL2 (Ubuntu), the version in `.idf-version`. Always build
+ESP-IDF v6.1.1 in WSL2 (Ubuntu), the version in `.idf-version`. Always build
 through the wrapper, never bare `idf.py build`:
 
 ```bash
-. ~/esp/esp-idf-v6.0.3/export.sh
+. ~/esp/esp-idf-v6.1.1/export.sh
 git submodule update --init --recursive
 scripts/build.sh -B build build
 ```
