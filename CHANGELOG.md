@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.2.1 (2026-11-29)
+
+Built on espOS 0.33.0 (ESP-IDF 6.1.1). Update over the air; settings and
+pages are kept.
+
+- Signal K: the connection survives failed token checks, and ending a
+  subscription no longer makes signalk-server close the stream.
+- Less RAM for the offline buffer on chips without PSRAM, such as this one.
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Other
+* fix: bump espOS to v0.33.0 by @github-actions[bot] in https://github.com/Colug0/espos-din-meter/pull/20
+
+## New Contributors
+* @dependabot[bot] made their first contribution in https://github.com/Colug0/espos-din-meter/pull/14
+
+**Full Changelog**: https://github.com/Colug0/espos-din-meter/compare/v0.2.0...v0.2.1
+
 ## 0.2.0 (2026-11-18)
 
 Built on espOS 0.29.2. Update over the air.
