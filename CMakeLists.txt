@@ -6,7 +6,7 @@
 # from espOS; this project adds the M5Stack DIN Meter HAL and the page display.
 #
 # Build (WSL2, the path must not contain spaces):
-#   . ~/esp/esp-idf-v6.0.3/export.sh
+#   . ~/esp/esp-idf-v6.1.1/export.sh
 #   scripts/build.sh -B build build
 cmake_minimum_required(VERSION 3.22)
 
