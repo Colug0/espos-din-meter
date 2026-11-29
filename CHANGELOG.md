@@ -2,6 +2,13 @@
 
 ## 0.2.1 (2026-11-29)
 
+Built on espOS 0.33.0 (ESP-IDF 6.1.1). Update over the air; settings and
+pages are kept.
+
+- Signal K: the connection survives failed token checks, and ending a
+  subscription no longer makes signalk-server close the stream.
+- Less RAM for the offline buffer on chips without PSRAM, such as this one.
+
 <!-- Release notes generated using configuration in .github/release.yml at main -->
 
 ## What's Changed
