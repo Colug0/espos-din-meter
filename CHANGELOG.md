@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.1 (2026-11-29)
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Other
+* fix: bump espOS to v0.33.0 by @github-actions[bot] in https://github.com/Colug0/espos-din-meter/pull/20
+
+## New Contributors
+* @dependabot[bot] made their first contribution in https://github.com/Colug0/espos-din-meter/pull/14
+
+**Full Changelog**: https://github.com/Colug0/espos-din-meter/compare/v0.2.0...v0.2.1
+
 ## 0.2.0 (2026-11-18)
 
 Built on espOS 0.29.2. Update over the air.
