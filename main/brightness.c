@@ -48,8 +48,8 @@ static void on_mode(const espos_sk_update_t *u, void *arg)
         ESP_LOGI(TAG, "environment.mode %s", u->value_json);
         /* Daylight ends dark mode: at the night-to-day change, or on the
          * first value after a restart. Not on every repeat of "day", so it
-         * can still be turned on by day. */
-        if (!night && (was_night || first)) {
+         * can still be turned on by day. The owner can switch this off. */
+        if (!night && (was_night || first) && darkmode_ends_at_day()) {
             darkmode_set(false);
         }
         brightness_apply();

@@ -28,7 +28,14 @@
       "type": "bool",
       "default": false,
       "title": "Dark mode",
-      "description": "Allow dark mode: a long press on the knob turns it on and off. In dark mode the screen goes dark after the time below; a turn or press wakes it. It ends by itself when Signal K's environment.mode turns to day."
+      "description": "Allow dark mode: a long press on the knob turns it on and off. In dark mode the screen goes dark after the time below; a turn or press wakes it."
+    },
+    {
+      "name": "dark_end_at_day",
+      "type": "bool",
+      "default": true,
+      "title": "Dark mode: end at sunrise",
+      "description": "End dark mode when Signal K's environment.mode turns to day. Off: it stays on until the next long press."
     },
     {
       "name": "dark_timeout_s",

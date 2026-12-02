@@ -86,7 +86,7 @@ second display or after a reset.
 * **Dark mode** for night watches: allow it under Display, then hold the knob
   for a second. The screen goes dark when unused and wakes on a turn or press;
   the first turn only wakes it. Hold the knob again to end it. It also ends when
-  Signal K reports day.
+  Signal K reports day, unless "End at sunrise" is off.
 * **Sound**: a short tune at start-up and a click on a knob press. Tunes are
   RTTTL and can be changed under Config → Sound; an empty name is silent.
 
