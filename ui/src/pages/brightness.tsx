@@ -13,7 +13,14 @@ const DAY_LEVELS = [1, 10, 25, 50, 75, 100];
 const NIGHT_LEVELS = [0, ...DAY_LEVELS];
 
 type Key = "brightness" | "night_bright" | "dark_timeout_s";
-interface DisplayCfg { brightness?: number; night_bright?: number; dark_enabled?: boolean; dark_timeout_s?: number }
+type Flag = "dark_enabled" | "dark_end_at_day";
+interface DisplayCfg {
+  brightness?: number;
+  night_bright?: number;
+  dark_enabled?: boolean;
+  dark_end_at_day?: boolean;
+  dark_timeout_s?: number;
+}
 
 function step(levels: number[], current: number, dir: 1 | -1): number {
   if (dir > 0) return levels.find((l) => l > current) ?? levels[levels.length - 1]!;
@@ -54,7 +61,7 @@ export function BrightnessCard() {
     );
   }, []);
 
-  async function set(key: Key | "dark_enabled", v: number | boolean) {
+  async function set(key: Key | Flag, v: number | boolean) {
     setBusy(true); setMsg("");
     try {
       await put("/config", { display: { [key]: v } });
@@ -82,7 +89,15 @@ export function BrightnessCard() {
         <input type="number" style="width:4.5rem" min="3" max="600" disabled={busy || !vals.dark_enabled}
           value={vals.dark_timeout_s ?? 15}
           onChange={(e) => void set("dark_timeout_s", Number((e.target as HTMLInputElement).value))} />
-        <span class="muted small">s. Long press on the knob turns it on and off; daylight ends it.</span>
+        <span class="muted small">s. Long press on the knob turns it on and off.</span>
+      </div>
+      <div class="row" style="align-items:center;gap:.5rem;margin:.3rem 0">
+        <label>
+          <input type="checkbox" checked={vals.dark_end_at_day ?? true}
+            disabled={busy || !vals.dark_enabled || vals.dark_end_at_day === undefined}
+            onChange={(e) => void set("dark_end_at_day", (e.target as HTMLInputElement).checked)} /> End at sunrise
+        </label>
+        <span class="muted small">when Signal K reports day; off keeps it on until the next long press</span>
       </div>
       <Msg text={msg} />
     </section>

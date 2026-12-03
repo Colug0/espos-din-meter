@@ -17,15 +17,19 @@
 static const char *TAG = "din_dark";
 static atomic_bool s_active;
 static atomic_bool s_enabled;
+static atomic_bool s_end_at_day = true;
 static atomic_uint s_timeout_s = 15;
 
 static void load_settings(void)
 {
     bool enabled = false;
+    bool end_at_day = true;
     int32_t timeout_s = 15;
     espos_config_get_bool(ESPOS_CFG_NS_DISPLAY, ESPOS_CFG_DISPLAY_DARK_ENABLED, &enabled);
+    espos_config_get_bool(ESPOS_CFG_NS_DISPLAY, ESPOS_CFG_DISPLAY_DARK_END_AT_DAY, &end_at_day);
     espos_config_get_i32(ESPOS_CFG_NS_DISPLAY, ESPOS_CFG_DISPLAY_DARK_TIMEOUT_S, &timeout_s);
     atomic_store(&s_enabled, enabled);
+    atomic_store(&s_end_at_day, end_at_day);
     atomic_store(&s_timeout_s, (unsigned)timeout_s);
     /* Forbidding it ends it: nothing else could, short of daylight. */
     if (!enabled && atomic_load(&s_active)) {
@@ -65,6 +69,11 @@ bool darkmode_enabled(void)
 bool darkmode_active(void)
 {
     return atomic_load(&s_active);
+}
+
+bool darkmode_ends_at_day(void)
+{
+    return atomic_load(&s_end_at_day);
 }
 
 uint32_t darkmode_timeout_ms(void)
