@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 (2026-12-03)
+
+Built on espOS 0.33.0 (ESP-IDF 6.1.1). Update over the air; settings and
+pages are kept, and dark mode behaves as before until you change it.
+
+- Dark mode: a new switch, "End at sunrise" (Pages tab under Display, or
+  `display.dark_end_at_day` in Config). On, as before, daylight from Signal K
+  ends dark mode. Off, it stays on until the next long press on the knob
+  ([#24](https://github.com/Colug0/espos-din-meter/pull/24)).
+
 ## 0.2.1 (2026-11-29)
 
 Built on espOS 0.33.0 (ESP-IDF 6.1.1). Update over the air; settings and
