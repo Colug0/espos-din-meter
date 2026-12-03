@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0 (2026-12-03)
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Added
+* feat(display): option to keep dark mode after sunrise by @Colug0 in https://github.com/Colug0/espos-din-meter/pull/24
+
+
+**Full Changelog**: https://github.com/Colug0/espos-din-meter/compare/v0.2.1...v0.3.0
+
 ## 0.2.1 (2026-11-29)
 
 Built on espOS 0.33.0 (ESP-IDF 6.1.1). Update over the air; settings and
